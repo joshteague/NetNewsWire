@@ -1,0 +1,440 @@
+/* Shared iOS and macOS CSS rules. Platform specific rules are at the bottom of this file. */
+
+body {
+	margin-left: auto;
+	margin-right: auto;
+	word-wrap: break-word;
+	max-width: 44em;
+	background-color: #ffffff;
+	color: #0f172a;
+}
+
+[href] {
+	text-decoration-style: underline;
+	text-decoration-color: var(--link-underline-color);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+[href]:hover {
+	opacity: 0.75;
+	color: var(--secondary-accent-color);
+}
+
+#nnwImageIcon {
+	width: 32px;
+	height: 32px;
+	margin-right: 0.2em;
+	border-radius: 4px;
+}
+
+.systemMessage {
+	position: absolute;
+	top: 45%;
+	left: 50%;
+	transform: translateX(-55%) translateY(-50%);
+	-webkit-user-select: none;
+	cursor: default;
+}
+
+:root {
+	color-scheme: light;
+	--header-table-border-color: #e2e8f0;
+	--header-color: #64748b;
+	--body-code-color: #334155;
+	--system-message-color: #64748b;
+	--feedlink-color: #64748b;
+	--article-title-color: #0f172a;
+	--article-date-color: #64748b;
+	--table-cell-border-color: #e2e8f0;
+	--primary-accent-color: #1d4ed8;
+	--secondary-accent-color: #1d4ed8;
+	--block-quote-border-color: #1d4ed8;
+	--link-underline-color: color-mix(in hsl, currentColor, transparent 55%);
+	--link-underline-special: color-mix(in hsl, currentColor, transparent 80%);
+}
+
+body a,
+body a:visited,
+body a * {
+	color: var(--secondary-accent-color);
+}
+
+body > header {
+	border-bottom: 1px solid var(--header-table-border-color);
+	padding-bottom: 0.6rem;
+}
+
+body > header a,
+body > header a:link,
+body > header a:visited {
+	color: var(--header-color);
+}
+body > header .headerTable {
+	width: 100%;
+}
+body > header .headerTable td,
+body > header .headerTable th {
+	color: var(--header-color);
+	padding: 0.2em;
+	border: none;
+	font-family: -apple-system, sans-serif;
+	font-size: 0.85rem;
+	letter-spacing: 0.01em;
+}
+body > header .headerTable td.avatar {
+	width: 33%;
+}
+
+body code,
+body pre {
+	color: var(--body-code-color);
+	background-color: #f8fafc;
+}
+
+body > .systemMessage {
+	color: var(--system-message-color);
+}
+
+.headerContainer a[href] {
+	text-decoration-color: var(--link-underline-special);
+	color: var(--feedlink-color);
+	font-weight: 600;
+}
+
+.avatar img {
+	border-radius: 4px;
+}
+
+.feedIcon {
+	border-radius: 4px;
+}
+
+.rightAlign {
+	text-align: end;
+}
+
+.leftAlign {
+	text-align: start;
+}
+
+.articleTitle [href] {
+	text-decoration-color: transparent;
+	color: var(--article-title-color);
+	margin-top: 26px;
+}
+
+.articleDateline {
+	margin-bottom: 5px;
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 0.75em;
+	letter-spacing: 0.04em;
+}
+
+.articleDateline [href] {
+	text-decoration-color: var(--link-underline-special);
+	color: var(--article-date-color);
+}
+
+.articleDatelineTitle {
+	margin-bottom: 5px;
+	font-weight: 600;
+}
+
+.articleDatelineTitle [href] {
+	color: var(--article-title-color);
+}
+
+.externalLink {
+	margin-bottom: 5px;
+	font-style: italic;
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--header-color);
+}
+
+
+.articleBody {
+	margin-top: 20px;
+	line-height: 1.65em;
+}
+
+h1 {
+	line-height: 1.2em;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	padding-bottom: 0;
+	margin-bottom: 6px;
+}
+
+pre {
+	max-width: 100%;
+	margin: 0;
+	overflow: auto;
+	overflow-y: hidden;
+	word-wrap: normal;
+	word-break: normal;
+}
+
+pre {
+	line-height: 1.4286em;
+}
+
+code,
+pre {
+	font-family: "SF Mono", Menlo, "Courier New", Courier, monospace;
+	font-size: 0.85rem;
+	letter-spacing: -0.027em;
+	-webkit-hyphens: none;
+}
+
+.nnw-overflow {
+	overflow-x: auto;
+}
+
+/*
+ Instead of the last-child bits, border-collapse: collapse
+ could have been used. However, then the inter-cell borders
+ overlap the table border, which looks bad.
+ */
+.nnw-overflow table {
+	margin-bottom: 1px;
+	border-spacing: 0;
+	border: 1px solid var(--table-cell-border-color);
+	font-size: inherit;
+}
+
+.nnw-overflow table table {
+	margin-bottom: 0;
+	border: none;
+}
+
+.nnw-overflow td,
+.nnw-overflow th {
+	-webkit-hyphens: none;
+	word-break: normal;
+	border: 1px solid var(--table-cell-border-color);
+	border-top: none;
+	border-left: none;
+	padding: 6px;
+}
+
+.nnw-overflow tr :matches(td, th):last-child {
+	border-right: none;
+}
+
+.nnw-overflow
+	:matches(thead, tbody, tfoot):last-child
+	> tr:last-child
+	:matches(td, th) {
+	border-bottom: none;
+}
+
+.nnw-overflow td pre {
+	border: none;
+	padding: 0;
+}
+
+.nnw-overflow table[border="0"] {
+	border-width: 0;
+}
+
+img,
+figure,
+video,
+div,
+object {
+	max-width: 100%;
+	height: auto !important;
+	margin: 0 auto;
+}
+
+iframe {
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+iframe.nnw-constrained {
+	max-height: 50vw;
+}
+
+figure {
+	margin-bottom: 1em;
+	margin-top: 1em;
+}
+
+figcaption {
+	font-size: 14px;
+	line-height: 1.3em;
+	color: var(--header-color);
+}
+
+sup {
+	vertical-align: top;
+	position: relative;
+	bottom: 0.2rem;
+}
+
+sub {
+	vertical-align: bottom;
+	position: relative;
+	top: 0.2rem;
+}
+
+hr {
+	border: 1px solid var(--table-cell-border-color);
+}
+
+.iframeWrap {
+	position: relative;
+	display: block;
+	padding-top: 56.25%;
+}
+
+.iframeWrap iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100% !important;
+	width: 100% !important;
+}
+
+blockquote {
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: 15px;
+	border-inline-start: 3px solid var(--block-quote-border-color);
+	color: #334155;
+}
+
+/* Feed Specific */
+
+.feedbin--article-wrap {
+	border-top: 1px solid var(--header-table-border-color);
+}
+
+/* Twitter */
+
+.twitterAvatar {
+	vertical-align: middle;
+	border-radius: 4px;
+	height: 1.7em;
+	width: 1.7em;
+}
+
+.twitterUsername {
+	line-height: 1.2;
+	margin-left: 4px;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.twitterScreenName {
+	font-size: 66%;
+}
+
+.twitterTimestamp {
+	font-size: 66%;
+}
+
+/* Newsfoot footnotes */
+.newsfoot-footnote-popover {
+	background: #f1f5f9;
+	box-shadow: 0 2px 4px rgba(15, 23, 42, 0.15), 0 3px 6px rgba(15, 23, 42, 0.08);
+	color: #0f172a;
+	padding: 1px;
+}
+
+.newsfoot-footnote-popover-arrow {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+}
+
+.newsfoot-footnote-popover-inner {
+	background: #ffffff;
+}
+
+body a.footnote,
+body a.footnote:visited,
+.newsfoot-footnote-popover + a.footnote:hover {
+	background: var(--primary-accent-color);
+	color: white;
+	transition: background-color 200ms ease-out;
+}
+
+a.footnote:hover,
+.newsfoot-footnote-popover + a.footnote {
+	background: #1e3a8a;
+	transition: background-color 200ms ease-out;
+}
+
+/* iOS Specific */
+@supports (-webkit-touch-callout: none) {
+	body {
+		margin-top: 3px;
+		margin-bottom: 20px;
+		padding-left: 20px;
+		padding-right: 20px;
+
+		word-break: break-word;
+		-webkit-hyphens: auto;
+		-webkit-text-size-adjust: none;
+		font-family: -apple-system, sans-serif;
+		font-size: [[font-size]]px;
+	}
+
+	.articleTitle h1 {
+		font-size: 1.5em;
+	}
+
+	pre {
+		border: 1px solid var(--table-cell-border-color);
+		padding: 6px;
+	}
+
+	.nnw-overflow table {
+		border: 1px solid var(--table-cell-border-color);
+	}
+}
+
+/* macOS Specific */
+@supports not (-webkit-touch-callout: none) {
+	body {
+		margin-top: 20px;
+		margin-bottom: 64px;
+		padding-left: 48px;
+		padding-right: 48px;
+		font-family: -apple-system, sans-serif;
+	}
+
+	.smallText {
+		font-size: 14px;
+	}
+
+	.mediumText {
+		font-size: 16px;
+	}
+
+	.largeText {
+		font-size: 18px;
+	}
+
+	.xlargeText {
+		font-size: 20px;
+	}
+
+	.xxlargeText {
+		font-size: 22px;
+	}
+
+	pre {
+		border: 1px solid var(--table-cell-border-color);
+		padding: 10px;
+	}
+
+	.nnw-overflow table {
+		border: 1px solid var(--table-cell-border-color);
+	}
+}
